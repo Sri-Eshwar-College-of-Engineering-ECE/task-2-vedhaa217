@@ -1,23 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Student from "./components/Student";
+import Instructor from "./components/Instructor";
+import Admin from "./components/Admin";
 
 function App() {
+  const [role, setRole] = useState("student");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: "center", marginTop: "40px" }}>
+      <h1>E-Learning Dashboard</h1>
+
+      <select
+        value={role}
+        onChange={(e) => setRole(e.target.value)}
+      >
+        <option value="student">Student</option>
+        <option value="instructor">Instructor</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <hr />
+
+      {role === "student" && <Student />}
+      {role === "instructor" && <Instructor />}
+      {role === "admin" && <Admin />}
     </div>
   );
 }
